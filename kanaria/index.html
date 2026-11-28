@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran Canarian menot 6.–13.12.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Sama runko kuin Oulun menoissa: kapea palsta, tarttuvat sirut, kortit. Värit Kanarialta: hiekka, laava, meri. */
+:root{
+  --bg:#f6f1e7; --card:#fffdf8; --fg:#1f2a2e; --muted:#5f6b6b; --line:#e2d9c6;
+  --accent:#b8530e; --accent-soft:#fbe9d4;
+  --c-nah:#8a4a1c; --c-ulk:#2f6b3f; --c-ran:#12708a; --c-kul:#7a3b78; --c-mar:#8a6a10; --c-ruo:#a8332a;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141a1c; --card:#1d2528; --fg:#ece7dc; --muted:#a3acab; --line:#2f3a3d;
+  --accent:#f2a25a; --accent-soft:#3b2a18;
+  --c-nah:#e6a877; --c-ulk:#8fd29b; --c-ran:#7fcfe6; --c-kul:#dba0d8; --c-mar:#e2c06a; --c-ruo:#f29488; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+header p{margin:.4rem 0 0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-top:12px;border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.sub{margin-top:8px;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.sub .chip{font-size:.82rem;padding:4px 10px;white-space:nowrap}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted))}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,.fav:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grp{margin-top:22px}
+.grp h2{font-family:var(--display);font-weight:500;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.it.pick{border-color:var(--accent);background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
+.title{font-weight:700;font-size:1.02rem;margin:0}
+.meta{color:var(--muted);font-size:.9rem;margin-top:2px}
+.desc{grid-column:1/-1;font-size:.92rem;margin-top:6px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.tag{font-size:.78rem;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:1px 6px}
+.tag.plain{color:var(--muted);border-color:var(--line);font-weight:400}
+.star{font-size:.78rem;font-weight:700;color:var(--accent)}
+.links{grid-column:1/-1;display:flex;gap:14px;margin-top:8px;font-size:.88rem}
+.links a,footer a{color:var(--accent)}
+.fav{font:inherit;font-size:1.25rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:2px 4px;align-self:start}
+.fav[aria-pressed="true"]{color:var(--accent)}
+.empty{color:var(--muted);margin-top:24px}
+footer{margin-top:32px;color:var(--muted);font-size:.85rem}
+footer ul{padding-left:1.1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gran Canarian menot 6.–13.12.</h1>
+    <p>Nähtävyydet, ulkoilu, rannat, kulttuuri, markkinat ja ruokapaikat. Oranssilla reunuksella parhaat vinkit, tähdellä omat suosikit talteen.</p>
+  </header>
+  <div class="bar">
+    <div class="filters" id="cats" role="group" aria-label="Suodata aiheen mukaan"></div>
+    <div class="sub" id="areas" role="group" aria-label="Suodata alueen mukaan"></div>
+    <div class="sub" id="foods" role="group" aria-label="Suodata keittiön mukaan" hidden></div>
+  </div>
+  <main id="out"></main>
+  <footer>
+    <p>Tiedot koottu 28.11.2026. Aukioloajat, hinnat ja tapahtumien kellonajat kannattaa tarkistaa ennen lähtöä; ravintoloiden arviot ovat TripAdvisorin ja muiden arviosivujen tilanne marraskuussa 2026. Sää joulukuussa: etelärannikolla päivisin yleensä reilut 20 °C, vuoristossa selvästi viileämpää ja tuulista, joten takki mukaan Roque Nublolle.</p>
+    <ul>
+      <li><a href="https://auditorioalfredokraus.es/programacion" target="_blank" rel="noopener">Auditorio Alfredo Kraus: ohjelma</a></li>
+      <li><a href="https://auditorioteatrolaspalmasgc.es/" target="_blank" rel="noopener">Auditorio &amp; Teatro Pérez Galdós</a></li>
+      <li><a href="https://quehacerenlaspalmas.com/conciertos-en-gran-canaria/" target="_blank" rel="noopener">Konserttikalenteri (Las Palmas)</a></li>
+      <li><a href="https://canarias.events/en/gran-canaria/december-2026/" target="_blank" rel="noopener">Joulukuun tapahtumat (englanniksi)</a></li>
+      <li><a href="https://www.grancanaria.com/" target="_blank" rel="noopener">Gran Canarian matkailusivu</a></li>
+      <li><a href="https://mercadillos.org/en/gran-canaria/monday" target="_blank" rel="noopener">Markkinat viikonpäivittäin</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+const G = {
+  nah:{label:"Nähtävyydet",c:"--c-nah"},
+  ulk:{label:"Ulkoilu & liikunta",c:"--c-ulk"},
+  ran:{label:"Rannat",c:"--c-ran"},
+  kul:{label:"Kulttuuri",c:"--c-kul"},
+  mar:{label:"Markkinat",c:"--c-mar"},
+  ruo:{label:"Ruoka",c:"--c-ruo"}
+};
+const A = {e:"Etelä", l:"Lounas (Mogán)", p:"Las Palmas", v:"Vuoristo", n:"Pohjoinen & itä"};
+const F = {liha:"Liha & grilli", kana:"Kana", ita:"Italialainen", int:"Intialainen", kan:"Kanarialainen"};
+
+// g = aihe, a = alue, f = keittiöt, day = päivätty tapahtuma (järjestys d), q = karttahaku, u = linkki
+const E = [
+ // KULTTUURI – päivätyt
+ {id:"k1",g:"kul",a:"p",d:"2026-12-06",day:"Su 6.12.",title:"Joulumarkkinat, Parque Santa Catalina",place:"Las Palmas",desc:"Joulutori 4.12.–5.1. Parque San Telmossa toinen tori vain 4.–8.12., eli heti matkan alussa.",q:"Parque Santa Catalina Las Palmas",u:"https://canariashoy.me/fiestas-gran-canaria.html"},
+ {id:"k2",g:"kul",a:"p",d:"2026-12-07",day:"Ma 7.12.",title:"Marta Sánchez",place:"Auditorio Alfredo Kraus · klo 20",desc:"Espanjalainen poptähti, Festival Mar Abierto.",q:"Auditorio Alfredo Kraus",u:"https://auditorioalfredokraus.es/programacion"},
+ {id:"k3",g:"kul",a:"p",d:"2026-12-07",day:"Ma 7.12.",title:"Raphael – Raphaelísimo",place:"Gran Canaria Arena · ilta",desc:"Espanjalaisen laulajalegendan ainoa Kanarian-konsertti tänä vuonna. Alkamisaika vaihtelee lähteissä (20 tai 21), tarkista lipusta. Liput alk. n. 50 €.",q:"Gran Canaria Arena",u:"https://quehacerenlaspalmas.com/conciertos-en-gran-canaria/"},
+ {id:"k4",g:"kul",a:"p",d:"2026-12-08",day:"Ti 8.12. ja ke 9.12.",title:"Julio Iglesias Experience",place:"Auditorio Alfredo Kraus · ti klo 19, ke klo 20",desc:"Julio Iglesias Jr. esittää isänsä tuotantoa. Liput n. 56 €. Huom. 8.12. on Espanjassa pyhäpäivä, osa kaupoista kiinni.",q:"Auditorio Alfredo Kraus",u:"https://auditorioalfredokraus.es/programacion"},
+ {id:"k5",g:"kul",a:"p",d:"2026-12-09",day:"Ti 8.12. ja ke 9.12.",title:"12 Noches de Autor: Andrés Molina",place:"Las Palmas · ke 9.12.",desc:"Laulaja-lauluntekijäsarjan päätöskonsertti, vapaa pääsy.",q:"Palacete Rodríguez Quegles Las Palmas",u:"https://calendarioeventos.com/conciertos-gran-canaria"},
+ {id:"k6",g:"kul",a:"p",d:"2026-12-10",day:"To 10.12.",title:"Confesiones del alma – Sibeliuksen 2. sinfonia",place:"Auditorio Alfredo Kraus, kamarisali · klo 20",pick:true,desc:"Ravelin Hanhiemo ja Sibeliuksen toinen sinfonia pienoiskokoonpanolle sovitettuna, kesto 70 min. Sibeliusta Atlantin rannalla – viikon klassinen valinta.",q:"Auditorio Alfredo Kraus",u:"https://auditorioalfredokraus.es/evento/confesiones-del-alma"},
+ {id:"k7",g:"kul",a:"p",d:"2026-12-11",day:"Pe 11.12.",title:"Fantasía Francesa – Gran Canarian filharmonikot",place:"Auditorio Alfredo Kraus, sinfoniasali · ilta",pick:true,desc:"Orquesta Filarmónica de Gran Canarian kauden 9. sarjakonsertti. Sali on meren äärellä Las Canterasin päässä; kellonaika ja liput talon sivulta.",q:"Auditorio Alfredo Kraus",u:"https://auditorioalfredokraus.es/programacion"},
+ {id:"k8",g:"kul",a:"p",d:"2026-12-11",day:"Pe 11.12.",title:"Joulukonsertit Veguetan sisäpihoilla",place:"Vegueta, Las Palmas",desc:"Musiikkia vanhankaupungin viidellä sisäpihalla. Sopii yhdistää Veguetan kävelyyn ja illalliseen.",q:"Vegueta Las Palmas",u:"https://www.teneriffa-news.com/es/agenda/agenda-gran-canaria/navidad"},
+ {id:"k9",g:"kul",a:"p",d:"2026-12-12",day:"La 12.12.",title:"The New Orleans Gospel Choir",place:"Auditorio Alfredo Kraus · klo 20",desc:"Streets of New Orleans: gospelia, jazzia ja torvisoittoa, Gospel Canarias Fest.",q:"Auditorio Alfredo Kraus",u:"https://canarias.events/en/gran-canaria/december-2026/"},
+ {id:"k10",g:"kul",a:"p",d:"2026-12-12",day:"La 12.12.",title:"Musicando: kanarialainen joulu",place:"klo 20.30–22 · vapaa pääsy",desc:"Kanarialaista joulumusiikkia, sisään mahtuu niin kauan kuin tilaa on. Tarkista paikka linkistä.",u:"https://cita.news/en/event-musicando-canarian-christmas-2026.html"},
+ // KULTTUURI – paikat
+ {id:"k20",g:"kul",a:"p",title:"Belén de Arena – hiekkaseimi",place:"Las Canteras, La Puntilla",desc:"Kansainvälisten hiekkaveistäjien jouluseimi rannalla, vapaa pääsy. Avajaispäivä on vaihdellut vuosittain marraskuun lopusta joulukuun puoliväliin – tarkista, onko jo auki.",q:"Belén de Arena Las Canteras"},
+ {id:"k21",g:"kul",a:"p",title:"Casa de Colón",place:"Vegueta, Las Palmas",desc:"Kolumbuksen matkoista ja Kanarian historiasta kertova museo kauniissa siirtomaa-ajan talossa.",q:"Casa de Colón Las Palmas"},
+ {id:"k22",g:"kul",a:"p",title:"Teatro Pérez Galdós",place:"Triana, Las Palmas",desc:"Kaupungin ooppera- ja teatteritalo. Ohjelma samalta sivulta kuin Auditorion.",q:"Teatro Pérez Galdós",u:"https://auditorioteatrolaspalmasgc.es/"},
+ {id:"k23",g:"kul",a:"n",title:"Cueva Pintada",place:"Gáldar",desc:"Saaren alkuperäisasukkaiden maalattu luola ja kaivettu kylä, museo ja arkeologinen puisto.",q:"Museo Cueva Pintada Gáldar"},
+
+ // NÄHTÄVYYDET
+ {id:"n1",g:"nah",a:"e",title:"Maspalomasin dyynit ja majakka",place:"Maspalomas",pick:true,desc:"Saaren tunnetuin maisema: aavikkomainen dyynialue meren rannalla. Paras valo aamulla ja auringonlaskun aikaan. Dyynit ovat suojelualuetta, pysy merkityillä reiteillä.",q:"Dunas de Maspalomas mirador"},
+ {id:"n2",g:"nah",a:"l",title:"Puerto de Mogán",place:"Mogán",pick:true,desc:"Kukkaköynnösten ja kanavien satamakylä, leppoisa puolen päivän retki. Perjantaisin markkinat, jolloin myös ruuhkaisin.",q:"Puerto de Mogán"},
+ {id:"n3",g:"nah",a:"p",title:"Vegueta – vanhakaupunki",place:"Las Palmas",pick:true,desc:"Santa Anan katedraali, mukulakivikadut, kauppahalli ja Casa de Colón. Jatka Trianan kävelykadulle kahville.",q:"Catedral de Santa Ana Las Palmas"},
+ {id:"n4",g:"nah",a:"v",title:"Tejeda",place:"Vuoristokylä",desc:"Valkoinen kylä kalderan reunalla, näkymät Roque Nublolle ja Bentaygalle. Mantelileivonnaiset ovat kylän erikoisuus.",q:"Tejeda Gran Canaria"},
+ {id:"n5",g:"nah",a:"v",title:"Pico de las Nieves",place:"Saaren huippu",desc:"Korkein kohta, näköalapaikalle pääsee autolla. Kirkkaalla säällä Teide näkyy Teneriffalta.",q:"Mirador Pico de las Nieves"},
+ {id:"n6",g:"nah",a:"e",title:"Fatagan laakso",place:"GC-60 Maspalomasista ylös",desc:"Palmulaakso ja Degollada de las Yeguasin näköalapaikka vain vartin ajomatkan päässä rannikolta. Hyvä lyhyt retki, jos koko vuoristopäivä ei houkuta.",q:"Mirador Degollada de las Yeguas"},
+ {id:"n7",g:"nah",a:"n",title:"Teror",place:"Pohjoisen sisämaa",desc:"Puuparvekkeiden kylä ja Pinon neitsyen basilika. Sunnuntaisin markkinat.",q:"Teror Gran Canaria"},
+ {id:"n8",g:"nah",a:"n",title:"Arucas ja rommitislaamo",place:"Arucas",desc:"Tumma uusgoottilainen kirkko ja Arehucasin rommitislaamo kierroksineen.",q:"Destilerías Arehucas"},
+ {id:"n9",g:"nah",a:"n",title:"Barranco de Guayadeque",place:"Agüimes / Ingenio",desc:"Vehreä rotko, jossa asutaan ja syödään yhä luolissa. Yhdistä lounaaseen luolaravintolassa.",q:"Barranco de Guayadeque"},
+ {id:"n10",g:"nah",a:"n",title:"Agaete ja Puerto de las Nieves",place:"Luoteisrannikko",desc:"Kalastajakylä, luonnonaltaat ja Agaeten laakson kahviviljelmät – Euroopan harvoja.",q:"Puerto de las Nieves Agaete"},
+ {id:"n11",g:"nah",a:"p",title:"Jardín Canario – kasvitieteellinen puutarha",place:"Tafira, Las Palmasin yläpuolella",desc:"Kanarian kasvisto rinteeseen rakennetussa puistossa, helppo kävelykierros.",q:"Jardín Botánico Canario Viera y Clavijo"},
+ {id:"n12",g:"nah",a:"l",title:"Mirador del Balcón",place:"Länsirannikko, GC-200",desc:"Näköalatasanne pystysuoran rantajyrkänteen päällä. Tie on mutkainen mutta maisemat saaren jylhimmät.",q:"Mirador del Balcón Gran Canaria"},
+
+ // ULKOILU
+ {id:"u1",g:"ulk",a:"v",title:"Roque Nublo",place:"Lähtö: La Goleta, GC-600",pick:true,desc:"Saaren tunnusmerkki. Helppo polku, 1,5 km suuntaansa, edestakaisin reilu tunti. Parkkipaikka täyttyy, joten mene aamulla. Ylhäällä tuulee.",q:"Degollada de La Goleta Roque Nublo",u:"https://www.moonhoneytravel.com/gran-canaria-hiking/"},
+ {id:"u2",g:"ulk",a:"p",title:"Caldera de Bandama",place:"Santa Brígida",desc:"Tulivuoren kraatteri. Helppo reunakierros noin 3,3 km; pohjalle laskeutuva polku on jyrkempi.",q:"Pico de Bandama",u:"https://www.komoot.com/guide/3579164/easy-hikes-around-gran-canaria"},
+ {id:"u3",g:"ulk",a:"e",title:"Rantakävely Playa del Inglés – majakka",place:"Maspalomas",pick:true,desc:"Vesirajaa pitkin dyynien ohi majakalle, noin tunnin kävely suuntaansa. Takaisin taksilla tai bussilla. Osa rannasta on naturistialuetta.",q:"Faro de Maspalomas"},
+ {id:"u4",g:"ulk",a:"e",title:"Melonerasin rantabulevardi",place:"Meloneras",desc:"Tasainen kävelykatu majakalta länteen, ravintoloita ja auringonlasku merelle.",q:"Paseo de Meloneras"},
+ {id:"u5",g:"ulk",a:"e",title:"Paseo Costa Canaria",place:"San Agustín – Playa del Inglés",desc:"Kallionreunaa seuraava rantapromenadi, sopii aamulenkiksi.",q:"Paseo Costa Canaria Playa del Inglés"},
+ {id:"u6",g:"ulk",a:"n",title:"Barranco de los Cernícalos",place:"Telde",desc:"Varjoisa puronvarsipolku pienille vesiputouksille. Keskitasoa, kengät joissa pitoa.",q:"Barranco de los Cernícalos",u:"https://www.lopesan.com/blog/en/child-friendly-routes-in-gran-canaria/"},
+ {id:"u7",g:"ulk",a:"l",title:"Delfiini- ja valasristeily",place:"Puerto Rico",desc:"Parin tunnin veneretkiä lähtee päivittäin Puerto Ricon satamasta. Aamulla meri on yleensä tyynin.",q:"Puerto Rico Gran Canaria puerto base"},
+ {id:"u8",g:"ulk",a:"e",title:"Golf",place:"Maspalomas / Bandama",desc:"Maspalomas Golf dyynien vieressä; Real Club de Golf de Las Palmas Bandaman kraatterin reunalla on Espanjan vanhin golfseura.",q:"Maspalomas Golf"},
+ {id:"u9",g:"ulk",a:"l",title:"Rantapolku Puerto Rico – Amadores",place:"Mogán",desc:"Kallioon rakennettu kävelytie kahden rannan välillä, noin 20 minuuttia suuntaansa.",q:"Paseo Puerto Rico Amadores"},
+
+ // RANNAT
+ {id:"r1",g:"ran",a:"e",title:"Playa de Maspalomas ja Playa del Inglés",place:"Etelä",desc:"Kilometrien hiekkaranta dyynien edessä. Tilaa riittää aina.",q:"Playa de Maspalomas"},
+ {id:"r2",g:"ran",a:"l",title:"Playa de Amadores",place:"Puerto Ricon vieressä",desc:"Aallonmurtajien suojaama vaalea poukama, tyyni vesi ja helppo uida.",q:"Playa de Amadores"},
+ {id:"r3",g:"ran",a:"p",title:"Playa de Las Canteras",place:"Las Palmas",pick:true,desc:"Kolmen kilometrin kaupunkiranta ja promenadi. Riutta suojaa aalloilta, joten uiminen ja snorklaus onnistuvat talvellakin.",q:"Playa de Las Canteras"},
+ {id:"r4",g:"ran",a:"e",title:"Playa de San Agustín",place:"San Agustín",desc:"Rauhallisempi ja tummempihiekkainen ranta etelän itäpäässä.",q:"Playa de San Agustín"},
+ {id:"r5",g:"ran",a:"l",title:"Playa de Mogán",place:"Puerto de Mogán",desc:"Pieni suojaisa ranta satamakylän kyljessä, sopii yhdistää kyläkierrokseen.",q:"Playa de Mogán"},
+
+ // MARKKINAT
+ {id:"m1",g:"mar",a:"l",title:"Arguineguínin markkinat",place:"Tiistaisin klo 8–14",desc:"Etelän suurimpia viikkomarkkinoita, yli 170 kojua.",q:"Mercadillo de Arguineguín",u:"https://mercadillos.org/en/gran-canaria/tuesday"},
+ {id:"m2",g:"mar",a:"e",title:"San Fernandon markkinat",place:"Ke ja la klo 8–14 · Maspalomas",desc:"Kauppahallin ympärillä, lähimmät markkinat etelän hotelleista.",q:"Mercado Municipal San Fernando Maspalomas"},
+ {id:"m3",g:"mar",a:"l",title:"Puerto de Mogánin markkinat",place:"Perjantaisin klo 8–14",desc:"Turistisimmat mutta kauneimmissa puitteissa. Maanantaisin lisäksi pieni käsityötori.",q:"Mercadillo Puerto de Mogán",u:"https://localguidegrancanaria.com/en/mercadillos-gran-canaria/"},
+ {id:"m4",g:"mar",a:"n",title:"Terorin sunnuntaimarkkinat",place:"Sunnuntaisin aamusta n. klo 14–15",desc:"Paikallista ruokaa basilikan ympärillä. Maista chorizo de Teror -leipää.",q:"Plaza de Sintes Teror"},
+ {id:"m5",g:"mar",a:"v",title:"Vega de San Mateon tori",place:"Pe–su, sunnuntaisin n. klo 9–14",desc:"Maatalousmarkkinat: juustoja, hunajaa, hedelmiä, leipää. Sopii matkalle Tejedaan.",q:"Mercado Agrícola San Mateo Gran Canaria"},
+ {id:"m6",g:"mar",a:"p",title:"Veguetan käsityömarkkinat",place:"Sunnuntaisin klo 10–14",desc:"Plaza del Pilar Nuevolla katedraalin takana.",q:"Plaza del Pilar Nuevo Las Palmas",u:"https://www.barcelo.com/guia-turismo/es/espana/gran-canaria/que-ver/mercadillos-gran-canaria/"},
+
+ // RUOKA
+ {id:"f1",g:"ruo",a:"e",f:["liha","kana"],title:"El Poncho Steak House",place:"Av. de Tirajana 14, Playa del Inglés",pick:true,desc:"Puuhiiligrilli vuodesta 2006: argentiinalaista ja pohjoisespanjalaista lihaa, lisäksi tapaksia ja salaatteja. Yksinkertaista ja hyvin tehtyä.",q:"El Poncho Steak House Maspalomas",u:"https://restauranteelponcho.com/"},
+ {id:"f2",g:"ruo",a:"e",f:["liha","kana"],title:"El Churrasco Argentino",place:"Playa del Inglés",desc:"Argentiinalainen grilli, isot annokset ja reilu hinta-laatusuhde. TripAdvisor 4,2 (n. 800 arviota).",q:"El Churrasco Argentino Steak House Playa del Inglés",u:"https://www.tripadvisor.com/Restaurant_Review-g562819-d1478193-Reviews-El_Churrasco_Argentino_Steak_House_Grill-Playa_del_Ingles_Maspalomas_San_Bartolom.html"},
+ {id:"f3",g:"ruo",a:"e",f:["liha","ita"],title:"El Gaucho",place:"CC Kasbah, Playa del Inglés",desc:"Lihagrilli vuodesta 1991: churrasco, Black Angus -pihvit, iltaisin elävää musiikkia. Listalla myös italialaista. Viihteellisempi ilta, ei hiljaisin paikka.",q:"El Gaucho Playa del Inglés",u:"https://gauchograncanaria.com/playa-del-ingles?lang=en"},
+ {id:"f4",g:"ruo",a:"e",f:["liha"],title:"Abrasa Grill",place:"Maspalomas / San Agustín",desc:"Perheravintola, erikoisuutena hiilillä grillatut laatulihat. Tarkista tarkka sijainti kartasta.",q:"Abrasa Grill Maspalomas",u:"https://abrasa-grill-maspalomas.eatbu.com/?lang=en"},
+ {id:"f5",g:"ruo",a:"e",f:["liha"],title:"Papi's Grill",place:"Av. de Tirajana 9, Playa del Inglés",desc:"Pihvipaikka, kehuttu dry age -chuletón ja pianomusiikki. Avaa klo 16.",q:"Papi's Grill Playa del Inglés"},
+ {id:"f6",g:"ruo",a:"e",f:["int","kana"],title:"Namaste Bharat",place:"Playa del Inglés",pick:true,desc:"Alueen parhaaksi arvioitu intialainen, TripAdvisor 4,8 (yli 500 arviota). Tandoori- ja butter chicken sopivat kanan ystävälle.",q:"Namaste Bharat Playa del Inglés",u:"https://www.tripadvisor.com/Restaurants-g562819-c24-Playa_del_Ingles_Maspalomas_San_Bartolome_de_Tirajana_Gran_Canaria_Canary_Islands.html"},
+ {id:"f7",g:"ruo",a:"e",f:["int","kana"],title:"Bollywood Indian Masala",place:"CC Águila Roja, Av. de Tenerife 5, Playa del Inglés",desc:"Suosittu tandoori-ravintola, TripAdvisor 4,6–4,7 (yli 1 100 arviota). Auki päivittäin klo 15–24.",q:"Bollywood Indian Masala Gran Canaria",u:"https://www.tripadvisor.com/Restaurant_Review-g562819-d11950983-Reviews-Bollywood_Indian_Masala_Gran_Canaria-Playa_del_Ingles_Maspalomas_San_Bartolome_d.html"},
+ {id:"f8",g:"ruo",a:"e",f:["int","kana"],title:"Gorkha Palace",place:"Av. Italia 4, Playa del Inglés",desc:"Intialais-nepalilainen, tasainen ja edullinen. TripAdvisor 4,3.",q:"Gorkha Palace Indian Restaurant Playa del Inglés"},
+ {id:"f9",g:"ruo",a:"e",f:["ita"],title:"Ciao Ciao Meloneras",place:"Melonerasin rantabulevardi",pick:true,desc:"Pitkän linjan italialainen merinäköalalla: pizzat, pastat, risotot, myös pihvejä. Arviot vaihtelevat (TripAdvisor 3,9), mutta sijainti on bulevardin paras – hyvä auringonlaskuillallinen.",q:"Ciao Ciao Meloneras",u:"https://www.tripadvisor.com/Restaurant_Review-g230095-d1515397-Reviews-or345-Ciao_Ciao_Meloneras-Maspalomas_San_Bartolome_de_Tirajana_Gran_Canaria_Canar.html"},
+ {id:"f10",g:"ruo",a:"e",f:["ita"],title:"Time Maspalomas",place:"Dyynien lähellä, Maspalomas",desc:"Pieni ja kodikas italialainen, kävijöiden suosikki. Varaa pöytä.",q:"Time Maspalomas restaurante",u:"https://theculturetrip.com/africa/canary-islands/articles/the-10-best-restaurants-in-maspalomas-spain"},
+ {id:"f11",g:"ruo",a:"e",f:["ita"],title:"Maximilian's",place:"Boulevard El Faro, Meloneras",desc:"Vakiintunut italialainen majakan vieressä, laaja lista. TripAdvisor 4,0 (n. 1 900 arviota).",q:"Maximilian's Restaurant Meloneras",u:"https://lovethecanaries.com/best-restaurants-in-maspalomas-gran-canaria/"},
+ {id:"f12",g:"ruo",a:"e",f:["ita","liha"],title:"Marco Polo",place:"CC Cita, Playa del Inglés",desc:"Perheravintola vuodesta 1980: pizzaa, pastaa ja pihvejä. Avaa iltapäivällä.",q:"Restaurante Marco Polo Playa del Inglés"},
+ {id:"f13",g:"ruo",a:"e",f:["ita"],title:"La Cucina Italiana",place:"Etelä (San Bartolomé de Tirajana)",desc:"Pariskunnan pitämä pieni italialainen, GastroRanking 9,2 (n. 1 000 arviota). Kehuttu ravioleista. Tarkista sijainti kartasta.",q:"La Cucina Italiana en Gran Canaria",u:"https://gastroranking.es/restaurantes/las-palmas"},
+ {id:"f14",g:"ruo",a:"p",f:["liha"],title:"El Churrasco, Las Palmas",place:"Las Palmas",desc:"Kaupungin tunnetuin argentiinalainen grilli, yli 4 000 arviota (GastroRanking 8,5). Hyvä konsertti-illan illallinen.",q:"El Churrasco Las Palmas de Gran Canaria",u:"https://gastroranking.es/restaurantes/asador/las-palmas"},
+ {id:"f15",g:"ruo",a:"p",f:["liha","kan"],title:"La Travesía de Triana",place:"Triana, Las Palmas",desc:"Perinteinen ravintola Trianan kävelykatujen tuntumassa, tunnettu lihoistaan. Lähellä Pérez Galdós -teatteria.",q:"La Travesía de Triana"},
+ {id:"f16",g:"ruo",a:"n",f:["liha","kana","kan"],title:"Casa Brito",place:"Arucas",pick:true,desc:"Saaren arvostetuimpia grilliravintoloita: puu-uunileipä, valkosipulimajoneesi ja grillilautanen. GastroRanking 8,9 (yli 2 300 arviota). Yhdistä Arucasin retkeen, varaa pöytä.",q:"Restaurante Casa Brito Arucas",u:"https://gastroranking.es/restaurantes/asador/las-palmas"},
+ {id:"f17",g:"ruo",a:"n",f:["liha","kan"],title:"Guayadequen luolaravintolat",place:"Barranco de Guayadeque",desc:"Kallioon louhitut ravintolat, esim. Tagoror rotkon perällä. Yksinkertaista kanarialaista: grillattua lihaa, papas arrugadas ja mojo-kastikkeet.",q:"Restaurante Tagoror Guayadeque"},
+ {id:"f18",g:"ruo",a:"v",f:["kan"],title:"Dulcería Nublo",place:"Tejeda",desc:"Kylän kuuluisa leipomo: mantelileivonnaiset ja marsipaani kahvin kanssa Roque Nublon jälkeen.",q:"Dulcería Nublo Tejeda"}
+];
+
+const out=document.getElementById('out');
+let cat='all', area='all', food='all', favs=new Set();
+try{ favs=new Set(JSON.parse(localStorage.getItem('gc-favs')||'[]')); }catch(e){}
+function saveFavs(){ try{ localStorage.setItem('gc-favs',JSON.stringify([...favs])); }catch(e){} }
+
+function chip(label,on,fn,c){
+  const b=document.createElement('button'); b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',on);
+  if(c){ const d=document.createElement('span'); d.className='dot'; d.style.setProperty('--c','var('+c+')'); b.appendChild(d); }
+  b.appendChild(document.createTextNode(label)); b.addEventListener('click',fn); return b;
+}
+function bars(){
+  const cats=document.getElementById('cats'); cats.textContent='';
+  cats.appendChild(chip('Kaikki',cat==='all',()=>{cat='all';draw();}));
+  for(const k in G) cats.appendChild(chip(G[k].label,cat===k,()=>{cat=k;draw();},G[k].c));
+  cats.appendChild(chip('★ Omat',cat==='fav',()=>{cat='fav';draw();}));
+  const ar=document.getElementById('areas'); ar.textContent='';
+  ar.appendChild(chip('Koko saari',area==='all',()=>{area='all';draw();}));
+  for(const k in A) ar.appendChild(chip(A[k],area===k,()=>{area=k;draw();}));
+  const fo=document.getElementById('foods'); fo.hidden=cat!=='ruo'; fo.textContent='';
+  if(cat==='ruo'){
+    fo.appendChild(chip('Kaikki keittiöt',food==='all',()=>{food='all';draw();}));
+    for(const k in F) fo.appendChild(chip(F[k],food===k,()=>{food=k;draw();}));
+  }
+}
+function card(e){
+  const g=G[e.g], el=document.createElement('article'); el.className='it'+(e.pick?' pick':'');
+  const main=document.createElement('div');
+  const t=document.createElement('p'); t.className='title'; t.textContent=e.title; main.appendChild(t);
+  const m=document.createElement('div'); m.className='meta'; m.textContent=e.place; main.appendChild(m);
+  el.appendChild(main);
+  const fb=document.createElement('button'); fb.type='button'; fb.className='fav';
+  const on=favs.has(e.id); fb.setAttribute('aria-pressed',on); fb.setAttribute('aria-label',on?'Poista suosikeista':'Lisää suosikkeihin'); fb.textContent=on?'★':'☆';
+  fb.addEventListener('click',()=>{ favs.has(e.id)?favs.delete(e.id):favs.add(e.id); saveFavs(); draw(); });
+  el.appendChild(fb);
+  const d=document.createElement('div'); d.className='desc'; d.textContent=e.desc; el.appendChild(d);
+  const tags=document.createElement('div'); tags.className='tags';
+  const tg=document.createElement('span'); tg.className='tag'; tg.style.setProperty('--c','var('+g.c+')'); tg.textContent=g.label; tags.appendChild(tg);
+  (e.f||[]).forEach(k=>{ const s=document.createElement('span'); s.className='tag plain'; s.textContent=F[k]; tags.appendChild(s); });
+  const as=document.createElement('span'); as.className='tag plain'; as.textContent=A[e.a]; tags.appendChild(as);
+  if(e.pick){ const s=document.createElement('span'); s.className='star'; s.textContent='★ Vinkki'; tags.appendChild(s); }
+  el.appendChild(tags);
+  const links=document.createElement('div'); links.className='links';
+  if(e.q){ const a=document.createElement('a'); a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.q+' Gran Canaria'); a.target='_blank'; a.rel='noopener'; a.textContent='Kartalla'; links.appendChild(a); }
+  if(e.u){ const a=document.createElement('a'); a.href=e.u; a.target='_blank'; a.rel='noopener'; a.textContent='Lisätiedot'; links.appendChild(a); }
+  if(links.children.length) el.appendChild(links);
+  return el;
+}
+function section(title,items){
+  if(!items.length) return;
+  const s=document.createElement('section'); s.className='grp';
+  const h=document.createElement('h2'); h.textContent=title; s.appendChild(h);
+  const l=document.createElement('div'); l.className='list'; items.forEach(e=>l.appendChild(card(e))); s.appendChild(l); out.appendChild(s);
+}
+function draw(){
+  bars(); out.textContent='';
+  let list=E.filter(e=>(cat==='all'||(cat==='fav'?favs.has(e.id):e.g===cat))&&(area==='all'||e.a===area)&&(cat!=='ruo'||food==='all'||(e.f||[]).includes(food)));
+  if(!list.length){ const p=document.createElement('p'); p.className='empty'; p.textContent=cat==='fav'?'Ei vielä suosikkeja. Napauta kortin tähteä, niin se tallentuu tähän.':'Ei kohteita näillä valinnoilla. Kokeile toista aluetta.'; out.appendChild(p); return; }
+  if(cat==='fav'){ section('Omat suosikit',list); return; }
+  // Päivätyt tapahtumat ensin päivittäin, sitten aiheittain
+  const dated=list.filter(e=>e.day).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+  const days=[...new Set(dated.map(e=>e.day))];
+  days.forEach(d=>section(d,dated.filter(e=>e.day===d)));
+  for(const k in G){
+    const items=list.filter(e=>!e.day&&e.g===k).sort((a,b)=>(b.pick?1:0)-(a.pick?1:0));
+    section(k==='kul'&&dated.length?'Kulttuurikohteet':G[k].label,items);
+  }
+}
+draw();
+</script>
+</body>
+</html>
