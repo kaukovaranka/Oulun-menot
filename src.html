@@ -57,13 +57,13 @@ footer a{color:var(--accent)}
 
 <div class="wrap">
   <header>
-    <h1>Oulun menot 28.11.–19.12.</h1>
+    <h1>Oulun menot 30.11.–21.12.</h1>
     <p>Teatteri, konsertit, keikat, stand-up ja elokuvat. Oranssilla reunuksella merkityt ovat parhaat vinkit.</p>
   </header>
   <div class="filters" id="filters" role="group" aria-label="Suodata lajin mukaan"></div>
   <main id="out"></main>
   <footer>
-    <p>Hinta on peruslippu. Oulu Sinfonian lippuihin tulee Ticketmasterissa 2–3 € tilausmaksu (ei Musiikkikeskuksen omassa lippukaupassa). Tarkastamossa ovella 4 € palvelumaksu, ovilippu +5 €. Viiva = hintaa ei löytynyt. Tiedot koottu 28.11.2026, tarkista ennen lähtöä.</p>
+    <p>Hinta on peruslippu. Oulu Sinfonian lippuihin tulee Ticketmasterissa 2–3 € tilausmaksu (ei Musiikkikeskuksen omassa lippukaupassa). Tarkastamossa ovella 4 € palvelumaksu, ovilippu +5 €. Viiva = hintaa ei löytynyt. Tiedot koottu 30.11.2026, tarkista ennen lähtöä.</p>
     <ul>
       <li><a href="https://oulunteatteri.fi/" target="_blank" rel="noopener">Oulun teatteri</a></li>
       <li><a href="https://oulusinfonia.fi/" target="_blank" rel="noopener">Oulu Sinfonia</a></li>
@@ -87,29 +87,16 @@ const G = {
 };
 // d = järjestysavain (YYYY-MM-DD), day = näytettävä päivä
 const E = [
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Lapin sota",place:"Finnkino Plaza",g:"elokuva",genre:"Kotimainen sotadraama",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Kuin lammas laatikossa",place:"Finnkino Plaza",g:"elokuva",genre:"Japanilainen draama, ensi-ilta 27.11.",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Punaista lunta · Kerro kaikille · Järki ja tunteet · Muistojeni kahvila · Wild Horse Nine · You Can See Everything · Wicker – Intohimosta punottu · La bola negra · Paper Tiger",place:"Finnkino Plaza",g:"elokuva",genre:"Draama / komedia, ks. esitysajat Finnkinon sivulta",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Nälkäpeli: Elonkorjuun sarastus",place:"Finnkino Plaza",g:"elokuva",genre:"Tieteisseikkailu",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Faravidin maa (–12.12.)",place:"Raksilan marketti",g:"muu",genre:"Tanssi, sirkus, immersiivinen esitys; ke–pe klo 19, la klo 13; la 28.11. loppuunmyyty, la 12.12. rajoitetusti",price:"48 €"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Lumipallo (4.–19.12.)",place:"Ouluhalli",g:"muu",genre:"Koko perheen joulumusikaali, Saara Aalto, Kristo Salminen, Oulu Sinfonia; esityksiä lähes päivittäin",price:"29–79 €"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Björk: Ancestress, Sorrowful Soil & Björk Orkestral · PLAY (–31.12.)",place:"Kauppakortteli Pekuri",g:"muu",genre:"Audiovisuaalinen näyttely ja Fotografiskan valokuvanäyttely, sama lippu",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Rauhankoneen kerroksia · Korvamato (–31.12.)",place:"Oulun kaupungintalo",g:"muu",genre:"Mediataide; kävijämäärä rajattu, ennakkovaraus suositeltu",price:"vapaa pääsy"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Kuuttaren puutarha (–30.11.)",place:"Kivisydän",g:"muu",genre:"Mediataiteen näyttely, Jakob Kudsk Steensen",price:"–"},
- {d:"2026-11-28",day:"Ohjelmistossa nyt",t:"",title:"Out of Time (–28.3.)",place:"Oulu2026",g:"muu",genre:"Nykytaiteen näyttely",price:"–"},
- {d:"2026-11-28",day:"La 28.11.",t:"13:00",title:"Täällä Pohjantähden alla, osa 1",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, päivänäytös; tuoksuton ja savuton esitys; rajoitetusti lippuja",price:"45 €"},
- {d:"2026-11-28",day:"La 28.11.",t:"17:00",title:"Kolmen koomikon stand up show",place:"Oulun teatteri, Pikisali",g:"standup",genre:"Stand up: Lasse Oikarinen, Taina Törmänen, Olli Siiki; vähän lippuja jäljellä",price:"32 €"},
- {d:"2026-11-28",day:"La 28.11.",t:"17:00",title:"Jouluvirsi – joulukonsertti",place:"Oulun tuomiokirkko",g:"muu",genre:"Joulukonsertti",price:"–"},
- {d:"2026-11-28",day:"La 28.11.",t:"17:00",title:"Akun ja Iiron Pikkujoulushow",place:"RioLive",g:"standup",genre:"Komedia",price:"loppuunmyyty"},
- {d:"2026-11-28",day:"La 28.11.",t:"19:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan; vähän lippuja jäljellä",price:"39–41 €",pick:true,note:"Tämän illan teatterivalinta: joulunäytelmä aikuisille. Lippuja on enää vähän, seuraavat iltanäytökset 5.12. ja 17.–18.12."},
- {d:"2026-11-28",day:"La 28.11.",t:"19:00",title:"Ninni Poijärvi – Elojazzklubi",place:"Kulttuurikasarmi / Kokardiklubi",g:"jazz",genre:"Jazz, laulaja-lauluntekijä",price:"–"},
- {d:"2026-11-28",day:"La 28.11.",t:"20:00",title:"Ville Leinonen",place:"Tuba Food & Lounge",g:"rock",genre:"Laulaja-lauluntekijä, rock",price:"alk. 15 €"},
- {d:"2026-11-28",day:"La 28.11.",t:"20:00",title:"Nenerchy",place:"45 Special",g:"rock",genre:"Rock",price:"25 €"},
- {d:"2026-11-28",day:"La 28.11.",t:"20:00",title:"Festival of Augmented Dance",place:"Kulttuuritalo Valve",g:"muu",genre:"Tanssi, sarjalippu",price:"–"},
- {d:"2026-11-28",day:"La 28.11.",t:"20:30",title:"Akun ja Iiron Pikkujoulushow",place:"RioLive",g:"standup",genre:"Komedia",price:"loppuunmyyty"},
- {d:"2026-11-28",day:"La 28.11.",t:"",title:"Tarkastamo Magic Show & Dinner",place:"Tarkastamo",g:"muu",genre:"Taikashow ja kolmen ruokalajin illallinen",price:"149 €"},
- {d:"2026-11-29",day:"Su 29.11.",t:"14:00",title:"Baletti: Manon",place:"Finnkino Plaza",g:"elokuva",genre:"Balettitaltiointi (Event Cinema), 190 min",price:"–"},
- {d:"2026-11-29",day:"Su 29.11.",t:"16:00",title:"Raskasta Joulua",place:"Oulun tuomiokirkko",g:"rock",genre:"Joulukonsertti, rock",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Lapin sota",place:"Finnkino Plaza",g:"elokuva",genre:"Kotimainen sotadraama",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Kuin lammas laatikossa",place:"Finnkino Plaza",g:"elokuva",genre:"Japanilainen draama, ensi-ilta 27.11.",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Punaista lunta · Kerro kaikille · Järki ja tunteet · Muistojeni kahvila · Wild Horse Nine · You Can See Everything · Wicker – Intohimosta punottu · La bola negra · Paper Tiger",place:"Finnkino Plaza",g:"elokuva",genre:"Draama / komedia, ks. esitysajat Finnkinon sivulta",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Nälkäpeli: Elonkorjuun sarastus",place:"Finnkino Plaza",g:"elokuva",genre:"Tieteisseikkailu",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Faravidin maa (3.–12.12.)",place:"Raksilan marketti",g:"muu",genre:"Tanssi, sirkus, immersiivinen esitys; ke–pe klo 19, la klo 13; la 5.12. ja la 12.12. vain muutama lippu, pe 4.12. vähän",price:"48 €"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Lumipallo (4.–19.12.)",place:"Ouluhalli",g:"muu",genre:"Koko perheen joulumusikaali, Saara Aalto, Kristo Salminen, Oulu Sinfonia; esityksiä lähes päivittäin",price:"29–79 €"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Björk: Ancestress, Sorrowful Soil & Björk Orkestral · PLAY (–31.12.)",place:"Kauppakortteli Pekuri",g:"muu",genre:"Audiovisuaalinen näyttely ja Fotografiskan valokuvanäyttely, sama lippu",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Rauhankoneen kerroksia · Korvamato (–31.12.)",place:"Oulun kaupungintalo",g:"muu",genre:"Mediataide; kävijämäärä rajattu, ennakkovaraus suositeltu",price:"vapaa pääsy"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Kuuttaren puutarha (viimeinen päivä 30.11.)",place:"Kivisydän",g:"muu",genre:"Mediataiteen näyttely, Jakob Kudsk Steensen",price:"–"},
+ {d:"2026-11-30",day:"Ohjelmistossa nyt",t:"",title:"Out of Time (–28.3.)",place:"Oulu2026",g:"muu",genre:"Nykytaiteen näyttely",price:"–"},
  {d:"2026-11-30",day:"Ma 30.11.",t:"",title:"Platoon",place:"Finnkino Plaza",g:"elokuva",genre:"Klassikkonäytös, englanniksi ilman tekstitystä",price:"–"},
  {d:"2026-11-30",day:"Ma 30.11.",t:"18:00",title:"Ilta: Hyvää joulua",place:"Oulun tuomiokirkko",g:"rock",genre:"Pop, joulukiertue",price:"–"},
  {d:"2026-12-01",day:"Ti 1.12.",t:"",title:"Taxi Driver",place:"Finnkino Plaza",g:"elokuva",genre:"Klassikkonäytös, englanniksi ilman tekstitystä",price:"–"},
@@ -122,25 +109,26 @@ const E = [
  {d:"2026-12-04",day:"Pe 4.12.",t:"",title:"Ensi-illat: Miehenpuolet · Minotaur · Buddy",place:"Finnkino",g:"elokuva",genre:"Viikon ensi-illat, tarkista Plazan esitysajat",price:"–"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"13:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan, päivänäytös; rajoitetusti lippuja",price:"39–41 €"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"18:00",title:"Diandra – Kerran joulukuun aikaan",place:"Oulun tuomiokirkko",g:"rock",genre:"Pop, joulukonsertti",price:"–"},
- {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Täällä Pohjantähden alla",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama; tarkista osa (1 vai 2) lipunmyynnistä; rajoitetusti lippuja",price:"45 €"},
+ {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Täällä Pohjantähden alla, osa 2",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, Linnan trilogia; vähän lippuja jäljellä",price:"45 €"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Lumipallo – ensi-ilta",place:"Ouluhalli",g:"muu",genre:"Koko perheen joulumusikaali, maailman kantaesitys",price:"29–79 €"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Arppa – Akustisesti saleissa",place:"Tarkastamo",g:"rock",genre:"Pop, akustinen + täysi bändi; VIP loppuunmyyty",price:"34,90 €"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Jepa Lambert: Soulful Christmas",place:"Madetojan sali",g:"rock",genre:"Soul / pop, joulukonsertti",price:"39,90 €"},
  {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Anvil + Killer, Gobra",place:"Tullisali",g:"rock",genre:"Heavy metal",price:"35 €"},
- {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Ilari Johansson – Ei kAIt siinä?",place:"RioLive",g:"standup",genre:"Stand up",price:"loppuunmyyty"},
+ {d:"2026-12-04",day:"Pe 4.12.",t:"19:00",title:"Ilari Johansson – Ei kAIt siinä?",place:"RioLive",g:"standup",genre:"Stand up (39,50 €)",price:"loppuunmyyty"},
  {d:"2026-12-05",day:"La 5.12.",t:"12:00",title:"Täällä Pohjantähden alla, osa 1",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, päivänäytös; vähän lippuja jäljellä",price:"45 €"},
+ {d:"2026-12-05",day:"La 5.12.",t:"",title:"MET Opera: Samson et Dalila",place:"Finnkino",g:"elokuva",genre:"Oopperataltiointi, ensi-ilta 5.12.; tarkista näytös Plazasta",price:"–"},
  {d:"2026-12-05",day:"La 5.12.",t:"18:00",title:"Rotosrock 2026",place:"45 Special",g:"rock",genre:"Rock, klubifestivaali",price:"alk. 22,50 €"},
- {d:"2026-12-05",day:"La 5.12.",t:"19:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan; rajoitetusti lippuja",price:"39–41 €"},
+ {d:"2026-12-05",day:"La 5.12.",t:"19:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan; vähän lippuja jäljellä",price:"39–41 €"},
  {d:"2026-12-05",day:"La 5.12.",t:"20:00",title:"Hulda Huima",place:"Tuba Food & Lounge",g:"rock",genre:"Pop / rock",price:"alk. 17 €"},
  {d:"2026-12-05",day:"La 5.12.",t:"21:00",title:"Erika Vikman",place:"Tarkastamo",g:"rock",genre:"Pop",price:"39,90 €"},
  {d:"2026-12-05",day:"La 5.12.",t:"21:00",title:"Itsenäisyyspäivän etkot – Mr Hyde",place:"RioLive",g:"rock",genre:"Bilebändi",price:"10 €"},
  {d:"2026-12-05",day:"La 5.12.",t:"21:30",title:"Auliksen klubi-ilta: Jazzy Night",place:"Teatteriravintola Aulis",g:"jazz",genre:"Jazz, klubi-ilta",price:"24,50 €"},
  {d:"2026-12-06",day:"Su 6.12.",t:"13:00",title:"Itsenäisyyspäivän kansalaisjuhla",place:"Oulun Musiikkikeskus",g:"muu",genre:"Juhla",price:"vapaa pääsy"},
  {d:"2026-12-06",day:"Su 6.12.",t:"16:30",title:"Itsenäisyyspäivän sävelhartaus",place:"Oulun tuomiokirkko",g:"klassinen",genre:"Kirkkomusiikki",price:"ohjelma 5 €"},
- {d:"2026-12-08",day:"Ti 8.12.",t:"19:00",title:"Kamarikonsertti: Joulun valon tuike",place:"Tulindbergin sali",g:"klassinen",genre:"Oulu Sinfonian kamarimuusikot; klo 18 Rumon Gamba esittelee kevään 2027 ohjelman Ravintola Preludissa",price:"vapaa pääsy"},
+ {d:"2026-12-08",day:"Ti 8.12.",t:"19:00",title:"Kamarikonsertti: Joulun valon tuike",place:"Madetojan sali",g:"klassinen",genre:"Oulu Sinfonian kamarimuusikot; klo 18 Rumon Gamba esittelee kevään 2027 ohjelman Ravintola Preludissa",price:"vapaa pääsy"},
  {d:"2026-12-08",day:"Ti 8.12.",t:"19:00",title:"Aarne Pelkonen: Taivas sylissäni",place:"Oulun tuomiokirkko",g:"klassinen",genre:"Baritoni, joulukonsertti",price:"–"},
  {d:"2026-12-09",day:"Ke 9.12.",t:"19:00",title:"Jenni Vartiainen: Vedenalaista",place:"Madetojan sali",g:"rock",genre:"Pop, konserttisalikiertue",price:"alk. 49,90 €"},
- {d:"2026-12-10",day:"To 10.12.",t:"19:00",title:"Täällä Pohjantähden alla, osa 1",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, Linnan trilogia, ohj. Esa-Matti Smolander; rajoitetusti lippuja",price:"45 €",pick:true,note:"Syksyn teatteritapaus rauhallisena arki-iltana. Osa 2 on iltanäytöksenä la 19.12."},
+ {d:"2026-12-10",day:"To 10.12.",t:"19:00",title:"Täällä Pohjantähden alla, osa 1",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, Linnan trilogia, ohj. Esa-Matti Smolander",price:"45 €",pick:true,note:"Syksyn teatteritapaus rauhallisena arki-iltana, lippuja vielä hyvin. Osa 2 nähtävissä pe 4.12. ja la 19.12."},
  {d:"2026-12-10",day:"To 10.12.",t:"19:00",title:"Petrus – Jouluni",place:"Oulun tuomiokirkko",g:"rock",genre:"Pop, joulukonsertti",price:"–"},
  {d:"2026-12-10",day:"To 10.12.",t:"20:00",title:"Eva & Manu – Back for the Holidays",place:"RioLive",g:"rock",genre:"Pop / folk, joulukiertue",price:"29,90 €"},
  {d:"2026-12-11",day:"Pe 11.12.",t:"19:00",title:"ShoWhat ja StepUp Dancers: BIG BANG -dragshow",place:"Oulun teatteri, suuri näyttämö",g:"muu",genre:"Drag- ja tanssishow, K12",price:"45 €"},
@@ -150,6 +138,7 @@ const E = [
  {d:"2026-12-11",day:"Pe 11.12.",t:"20:00",title:"Olga – #Yolo Club Tour",place:"45 Special",g:"rock",genre:"Pop, K18",price:"loppuunmyyty"},
  {d:"2026-12-11",day:"Pe 11.12.",t:"21:00",title:"Minttu",place:"Tarkastamo",g:"rock",genre:"Pop",price:"26,90 €"},
  {d:"2026-12-11",day:"Pe 11.12.",t:"22:30",title:"Sara Siipola",place:"Bar Ihku",g:"rock",genre:"Pop / rock, K18",price:"17–20 €"},
+ {d:"2026-12-11",day:"Pe 11.12.",t:"",title:"Ensi-illat: Maan laulu · Kana · Her Private Hell",place:"Finnkino",g:"elokuva",genre:"Viikon ensi-illat, tarkista Plazan esitysajat",price:"–"},
  {d:"2026-12-12",day:"La 12.12.",t:"15:00",title:"Tenoreiden joulu",place:"Madetojan sali",g:"klassinen",genre:"Joulukonsertti, tenorit",price:"–"},
  {d:"2026-12-12",day:"La 12.12.",t:"18:00",title:"Kasarishow – Kings and Queens from 80's",place:"RioLive",g:"rock",genre:"Pop, 80-luvun hittishow",price:"36 €"},
  {d:"2026-12-12",day:"La 12.12.",t:"19:00",title:"Kulturbärarna",place:"Oulun teatteri, Pikisali",g:"teatteri",genre:"Komedia, vierailu; 1 h 40 min ilman väliaikaa",price:"32 €",pick:true,note:"Harvinainen komediavierailu Pikisalissa, vain yksi esitys. Sopii myös yksin mentäväksi."},
@@ -160,6 +149,7 @@ const E = [
  {d:"2026-12-12",day:"La 12.12.",t:"20:00",title:"Turmion Kätilöt – Resodance Tour",place:"Tarkastamo",g:"rock",genre:"Metalli, K18",price:"36,50 €"},
  {d:"2026-12-13",day:"Su 13.12.",t:"17:00",title:"Kuuran koruissa – Merikosken Laulu",place:"Tulindbergin sali",g:"klassinen",genre:"Kuorokonsertti, joulu",price:"–"},
  {d:"2026-12-14",day:"Ma 14.12.",t:"18:00",title:"Linda Lampenius & Perttu Kivilaakso: Joulukonsertti",place:"Oulun tuomiokirkko",g:"klassinen",genre:"Viulu ja sello, joulukonsertti; ovet klo 17",price:"alk. 40 €"},
+ {d:"2026-12-14",day:"Ma 14.12.",t:"",title:"NT Live: Hamlet",place:"Finnkino",g:"elokuva",genre:"Teatteritaltiointi (National Theatre), ensi-ilta 14.12.; tarkista näytös Plazasta",price:"–"},
  {d:"2026-12-15",day:"Ti 15.12.",t:"18:30",title:"OASBB Tiernapojat",place:"Pohjankartanon sali",g:"jazz",genre:"Oulu All Star Big Band, joulukonsertti",price:"–"},
  {d:"2026-12-15",day:"Ti 15.12.",t:"19:00",title:"Flow-sirkus: Sisäänhengityksen keskivaiheilla tuntuu silkkiseltä",place:"Kulttuuritalo Valve, Valvesali",g:"muu",genre:"Nykysirkus",price:"–"},
  {d:"2026-12-16",day:"Ke 16.12.",t:"",title:"Dune: Part Three – ensi-ilta",place:"Finnkino Plaza",g:"elokuva",genre:"Tieteiselokuva, liput myynnissä",price:"–"},
@@ -167,18 +157,20 @@ const E = [
  {d:"2026-12-17",day:"To 17.12.",t:"19:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan",price:"39–41 €"},
  {d:"2026-12-17",day:"To 17.12.",t:"19:00",title:"OMJ Christmas Jazz: Riikka Keränen Quartet",place:"RioLive",g:"jazz",genre:"Jazz, joulukonsertti",price:"24 €",pick:true,note:"Svengaavaa joulujazzia oululaislähtöiseltä laulajalta. Eläkeläislippu 15 €."},
  {d:"2026-12-17",day:"To 17.12.",t:"19:00",title:"Rekiretki! – Konservatorion suuri joulukonsertti",place:"Oulun Musiikkikeskus",g:"klassinen",genre:"Joulukonsertti",price:"vapaa pääsy"},
+ {d:"2026-12-18",day:"Pe 18.12.",t:"",title:"Ensi-ilta: Fatherland",place:"Finnkino",g:"elokuva",genre:"Historiallinen draama, tarkista Plazan esitysajat",price:"–"},
  {d:"2026-12-18",day:"Pe 18.12.",t:"12:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan, päivänäytös",price:"39–41 €"},
  {d:"2026-12-18",day:"Pe 18.12.",t:"19:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan",price:"39–41 €"},
  {d:"2026-12-18",day:"Pe 18.12.",t:"19:00",title:"Naurua, kiitos!",place:"RioLive",g:"standup",genre:"Komediashow",price:"37,90 €"},
  {d:"2026-12-18",day:"Pe 18.12.",t:"19:00",title:"Ho, Ho, Ho – It's Divet Show!",place:"Pohjankartanon sali",g:"muu",genre:"Show, K18",price:"–"},
  {d:"2026-12-18",day:"Pe 18.12.",t:"21:00",title:"Leavings-Orkesteri & Timo Rautiainen: Varasteleva Joulupukki",place:"Tarkastamo",g:"rock",genre:"Rock, K18",price:"39,90 €"},
  {d:"2026-12-19",day:"La 19.12.",t:"12:00",title:"Saiturin joulu",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Näytelmä Dickensin mukaan, viimeinen esitys; tuoksuton ja savuton; rajoitetusti lippuja",price:"39–41 €"},
- {d:"2026-12-19",day:"La 19.12.",t:"17:00",title:"Matti Patronen & Anna Rimpelä: Pikkujoulurieha",place:"Oulun teatteri, Pikisali",g:"standup",genre:"Stand up, K18; myös klo 20",price:"32 €"},
+ {d:"2026-12-19",day:"La 19.12.",t:"17:00",title:"Matti Patronen & Anna Rimpelä: Pikkujoulurieha",place:"Oulun teatteri, Pikisali",g:"standup",genre:"Stand up, K18; klo 17 vähän lippuja, klo 20 näytöksessä tilaa",price:"32 €"},
  {d:"2026-12-19",day:"La 19.12.",t:"18:00",title:"Rajaton Joulu 2026",place:"Madetojan sali",g:"klassinen",genre:"A cappella -lauluyhtye, joulukonsertti; kesto n. 2 h",price:"–",pick:true,note:"Rajattoman joulukonsertti isossa salissa. Menee päällekkäin Pohjantähden osan 2 kanssa, joten valitse toinen."},
  {d:"2026-12-19",day:"La 19.12.",t:"18:00",title:"Naurua, kiitos!",place:"RioLive",g:"standup",genre:"Komediashow",price:"37,90 €"},
  {d:"2026-12-19",day:"La 19.12.",t:"19:00",title:"Täällä Pohjantähden alla, osa 2",place:"Oulun teatteri, suuri näyttämö",g:"teatteri",genre:"Draama, Linnan trilogia",price:"45 €"},
  {d:"2026-12-19",day:"La 19.12.",t:"19:00",title:"Jarkko Ahola – Odotus",place:"Oulun tuomiokirkko",g:"rock",genre:"Joulukonsertti",price:"–"},
  {d:"2026-12-19",day:"La 19.12.",t:"19:00",title:"Let's Vits Again – Hyvää joulua!",place:"Pohjankartanon sali",g:"standup",genre:"Musiikkikomedia: Mikko Töyssy ja Mikael Konttinen",price:"–"},
+ {d:"2026-12-19",day:"La 19.12.",t:"",title:"A.W. Yrjänä",place:"Toppila Klubi",g:"rock",genre:"Rock, laulaja-lauluntekijä",price:"–"},
  {d:"2026-12-19",day:"La 19.12.",t:"20:00",title:"KAJ",place:"Tarkastamo",g:"rock",genre:"Pop",price:"39,90 €"}
 ];
 
